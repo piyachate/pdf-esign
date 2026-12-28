@@ -275,11 +275,12 @@ button:focus-visible,.nav button:focus-visible{outline:2px solid var(--accent);o
   .sigtabs button{min-height:44px}
   .hint,.note,.muted{font-size:13px}
 
-  .bar{padding:8px 12px;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .bar .btn{flex:none;white-space:nowrap}
+  .bar{padding:8px 12px;gap:8px}
+  .bar .btn{flex:1 1 auto;justify-content:center;white-space:nowrap}
   .bar .sep,.bar #saveTop{display:none}
-  .bar .mini{flex:none;width:122px;min-height:44px}
-  .target{flex:none;width:auto;margin:0;padding-right:4px}
+  .bar .mini{flex:1 1 122px;min-height:44px}
+  .target{flex:1 1 100%;width:auto;margin:0}
+  .target:empty{display:none}
   .stage{padding:14px;min-height:0}
   .empty{inset:14px;padding:20px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
@@ -292,6 +293,7 @@ button:focus-visible,.nav button:focus-visible{outline:2px solid var(--accent);o
   .nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .nav .on{color:var(--accent);font-weight:600}
   .toasts{bottom:72px}
+  body:has(#modal.on) .toasts,body:has(#signModal.on) .toasts{bottom:190px}
 
   #modal .box,#signModal .box,#padModal .box{width:100vw;height:100vh;height:100dvh;border-radius:0}
   .top{padding-top:max(9px,env(safe-area-inset-top))}
@@ -300,22 +302,47 @@ button:focus-visible,.nav button:focus-visible{outline:2px solid var(--accent);o
   .modal header .btn{flex:none;padding:7px 12px}
   .modal .view{padding:10px;min-height:0;-webkit-overflow-scrolling:touch}
   .modal .box>p.hint{display:none}
-  .subbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:7px 10px;flex:none}
-  .subbar>*{flex:none;white-space:nowrap}
-  .subbar .grow{display:none}
-  #mTools .btn{min-height:44px;padding:5px 12px;font-size:14px}
-  #mProps{order:3;border-top:1px solid var(--line);border-bottom:0;min-height:60px;padding-bottom:max(7px,env(safe-area-inset-bottom))}
-  .subbar textarea.sigtext{width:230px;height:44px;min-height:44px;white-space:pre-wrap;resize:none}
-  #mPreset{width:150px}
-  .subbar .none{white-space:normal;flex:1 1 auto}
-  #mToolHint{display:none}
-  .subbar label{display:flex;align-items:center;gap:8px}
-  .subbar input[type=range]{height:44px}
+  .modal header b{min-width:0;flex:1}
+  #modal header{gap:5px}
+  #modal header b{white-space:nowrap}
+  #modal header .btn{padding:7px 0;min-width:44px;justify-content:center}
+  #modal header #mZoom{min-width:54px;font-size:14px}
+  #modal header #mClose{min-width:60px}
+  .subbar{padding:7px 10px;gap:7px;flex:none}
+  .subbar .grow,.subbar .sep,#mToolHint,#signModal .subbar>span{display:none}
+  .subbar>*{min-width:0;margin:0}
+  .subbar .btn{justify-content:center;white-space:nowrap}
+  /* add buttons: 4 across · drawing tools: 7 across */
+  #mTools{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:6px 0}
+  #mTools .btn{grid-column:span 7;min-height:44px;padding:0;margin:0 2px;font-size:clamp(12px,3.5vw,14px);gap:0}
+  #mTools [data-tool]{grid-column:span 4;flex-direction:column;font-size:17px;line-height:1.15;border-color:transparent;background:transparent;margin:0 1px}
+  #mTools [data-tool].on{border-color:var(--accent);background:var(--accent-soft)}
+  #mTools [data-tool] small{font-size:clamp(10px,2.9vw,12px);line-height:1.3}
+  /* options of the selected item */
+  #mProps{order:3;border-top:1px solid var(--line);border-bottom:0;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+  #mProps .mini{min-height:44px;padding:6px;width:auto;flex:1 1 72px}
+  #mProps #mPreset{flex:1 1 80px}
+  #mProps #mDateFmt,#mProps #mDate{flex:1 1 42%}
+  #mDate{-webkit-appearance:none;appearance:none}
+  #mKind{flex:none}
+  #mKind:has(~#mText:not([hidden])),#mKind:has(~#mShapeColor:not([hidden])){display:none}
+  #mProps textarea.sigtext{order:1;flex:2 1 110px;width:auto;height:44px;min-height:44px;padding:8px;resize:none;white-space:pre-wrap}
+  #mProps #mColor{order:1;flex:0 1 84px}
+  #mBoldWrap{order:2;flex:none;gap:5px;font-size:13px}
+  #mSizeWrap{order:2;flex:1 1 88px;gap:5px;font-size:13px}
+  #mCopy{order:2;flex:0 1 auto;padding:7px 8px;font-size:13px}
+  #mDel{order:2;flex:none;padding:7px 12px}
+  .subbar label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .subbar input[type=range]{height:44px;flex:1 1 0;width:0;min-width:44px}
+  #signModal .subbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #signModal .subbar .btn{padding:0;font-size:clamp(12px,3.5vw,14px)}
+  #signModal .subbar label{grid-column:1/-1}
   #padModal .foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}
   .pad{width:calc(100vw - 24px);aspect-ratio:auto;height:min(60vh,calc(100vw - 24px))}
   .foot .btn{flex:1;justify-content:center}
 }
 @media (max-width:900px) and (orientation:landscape){.pad{height:calc(100vh - 170px)}.top{display:none}}
+@media (max-width:350px){#modal header .btn{min-width:38px}#modal header #mZoom{min-width:48px}#modal header #mClose{min-width:52px}#mProps textarea.sigtext{flex-basis:90px}}
 </style>
 </head>
 <body>
@@ -492,13 +519,13 @@ button:focus-visible,.nav button:focus-visible{outline:2px solid var(--accent);o
       <button class="btn" id="mAddText" title="เพิ่มกล่องข้อความลงหน้านี้">+ ข้อความ</button>
       <button class="btn" id="mAddDate" title="ใส่วันที่วันนี้ (ปี พ.ศ.)">+ วันที่</button>
       <span class="sep"></span>
-      <button class="btn" data-tool="rect" title="สี่เหลี่ยม">▭ สี่เหลี่ยม</button>
-      <button class="btn" data-tool="ellipse" title="วงกลม / วงรี">◯ วงรี</button>
-      <button class="btn" data-tool="line" title="เส้นตรง">╱ เส้น</button>
-      <button class="btn" data-tool="arrow" title="ลูกศร">↗ ลูกศร</button>
-      <button class="btn" data-tool="check" title="เครื่องหมายถูก">✓ ถูก</button>
-      <button class="btn" data-tool="cross" title="เครื่องหมายกากบาท">✗ กากบาท</button>
-      <button class="btn" data-tool="hl" title="ไฮไลต์ (แถบสีโปร่งแสง)">▬ ไฮไลต์</button>
+      <button class="btn" data-tool="rect" title="สี่เหลี่ยม">▭<small>สี่เหลี่ยม</small></button>
+      <button class="btn" data-tool="ellipse" title="วงกลม / วงรี">◯<small>วงรี</small></button>
+      <button class="btn" data-tool="line" title="เส้นตรง">╱<small>เส้น</small></button>
+      <button class="btn" data-tool="arrow" title="ลูกศร">↗<small>ลูกศร</small></button>
+      <button class="btn" data-tool="check" title="เครื่องหมายถูก">✓<small>ถูก</small></button>
+      <button class="btn" data-tool="cross" title="เครื่องหมายกากบาท">✗<small>กากบาท</small></button>
+      <button class="btn" data-tool="hl" title="ไฮไลต์ (แถบสีโปร่งแสง)">▬<small>ไฮไลต์</small></button>
       <span class="none" id="mToolHint"></span>
     </div>
     <div class="subbar" id="mProps">
@@ -517,7 +544,7 @@ button:focus-visible,.nav button:focus-visible{outline:2px solid var(--accent);o
       <textarea id="mText" class="sigtext" rows="1" placeholder="พิมพ์ข้อความ (Enter = ขึ้นบรรทัดใหม่)"></textarea>
       <label class="chk" id="mBoldWrap" style="margin:0"><input type="checkbox" id="mBold">ตัวหนา</label>
       <select class="mini" id="mColor" title="สีข้อความ">
-        <option value="#0000FF">น้ำเงิน (#0000FF)</option>
+        <option value="#0000FF">น้ำเงิน</option>
         <option value="#111111">ดำ</option>
         <option value="#b91c1c">แดง</option>
       </select>
@@ -1021,7 +1048,7 @@ function beginEdit() { snapshot(); const p = edPage(); p.marks = (p.marks || [])
 let thumbTimer = 0;
 function refreshThumbs(now) { clearTimeout(thumbTimer); thumbTimer = setTimeout(render, now ? 0 : 350); }
 
-async function openEditor(id) { ed.id = id; ed.zoom = 1; ed.sel = -1; $('#modal').classList.add('on'); await drawEditor(); }
+async function openEditor(id) { ed.id = id; ed.zoom = 1; $('#toasts').replaceChildren(); ed.sel = -1; $('#modal').classList.add('on'); await drawEditor(); }
 function closeEditor() { if (ed.tool) setTool(ed.tool); $('#modal').classList.remove('on'); ed.id = null; ed.sel = -1; ed.wrap = null; render(); }
 function stepEditor(d) {
   const i = state.pages.findIndex(p => p.id === ed.id) + d;
@@ -1030,9 +1057,10 @@ function stepEditor(d) {
 async function drawEditor() {
   const p = edPage(); if (!p) return closeEditor();
   const i = state.pages.indexOf(p), view = $('#mView');
-  $('#mTitle').textContent = `หน้า ${i + 1} จาก ${state.pages.length}`;
+  $('#mTitle').textContent = `หน้า ${i + 1}/${state.pages.length}`;
   $('#mPrev').disabled = i === 0; $('#mNext').disabled = i === state.pages.length - 1;
   refreshProps();
+  edBox = boxKey();
   const box = view.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, ed.zoom > 1 ? 2 : 3);
   $('#mZoom').textContent = Math.round(ed.zoom * 100) + '%';
   const c = await renderPage(p, null, (w, h) => Math.min((box.width - 20) / w, (box.height - 20) / h) * dpr * ed.zoom, true);
@@ -1042,6 +1070,20 @@ async function drawEditor() {
   const wrap = document.createElement('div'); wrap.className = 'place ed' + (ed.tool ? ' drawing' : ''); wrap.append(c);
   ed.wrap = wrap; view.replaceChildren(wrap); layoutMarks();
 }
+// the options bar changes height with the selected item: refit the page once the finger is up
+let edDown = false, edFit = 0, edBox = '';
+const boxKey = () => { const v = $('#mView'); return v.clientWidth + 'x' + v.clientHeight; };
+function refit() {
+  clearTimeout(edFit);
+  edFit = setTimeout(async () => {
+    if (edDown || ed.id == null || !ed.wrap || edBox === boxKey()) return;
+    const v = $('#mView'), l = v.scrollLeft, t = v.scrollTop; v.style.pointerEvents = 'none';
+    try { await drawEditor(); v.scrollLeft = l; v.scrollTop = t; } finally { v.style.pointerEvents = ''; }
+  }, 100);
+}
+window.addEventListener('pointerdown', () => { edDown = true; }, true);
+for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, () => { edDown = false; refit(); }, true);
+new ResizeObserver(refit).observe($('#mView'));
 function placeBox(el, m) {
   const st = state.stamps.get(m.sid), short = Math.min(ed.cw, ed.ch);
   const w = m.ws * short, h = w * st.h / st.w;
@@ -1874,7 +1916,7 @@ $('#signBtn').onclick = () => guarded(async () => {
   box.querySelector('img').src = sig.stamp.toDataURL('image/png');
   wrap.append(c, box); view.replaceChildren(wrap);
   place = { pages, wrap, box, cw, ch, pos: { ...sig.last } };
-  $('#sTitle').textContent = pages.length === 1 ? `วางตำแหน่งลายเซ็น ${slotIx + 1} (หน้า ${state.pages.indexOf(pages[0]) + 1})` : `วางตำแหน่งลายเซ็น ${slotIx + 1} · ตัวอย่างหน้า ${state.pages.indexOf(pages[0]) + 1} (ใช้กับ ${pages.length} หน้า)`;
+  $('#sTitle').textContent = `วางลายเซ็น ${slotIx + 1} · หน้า ${state.pages.indexOf(pages[0]) + 1}`;
   $('#sApply').textContent = `ใส่ลายเซ็น ${pages.length} หน้า`;
   layoutBox();
 });
